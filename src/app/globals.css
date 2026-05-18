@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  background: #080b14;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #1e2a45; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+@layer components {
+  .glass {
+    background: rgba(13,17,23,0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(59,130,246,0.1);
+  }
+  .card {
+    background: #0d1117;
+    border: 1px solid #1e2a45;
+    border-radius: 12px;
+  }
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+  .card-hover:hover {
+    border-color: rgba(59,130,246,0.4);
+    box-shadow: 0 0 20px rgba(59,130,246,0.08);
+  }
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-hover text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-dark-600 hover:bg-dark-500 text-slate-300 font-medium px-4 py-2 rounded-lg border border-dark-500 transition-all duration-150 flex items-center gap-2;
+  }
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150;
+  }
+  .input {
+    @apply bg-dark-600 border border-dark-500 text-slate-200 placeholder-slate-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors w-full;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-blue  { @apply badge bg-blue-500/15 text-blue-400; }
+  .badge-green { @apply badge bg-green-500/15 text-green-400; }
+  .badge-red   { @apply badge bg-red-500/15 text-red-400; }
+  .badge-amber { @apply badge bg-amber-500/15 text-amber-400; }
+  .badge-gray  { @apply badge bg-slate-500/15 text-slate-400; }
+  .stat-card {
+    @apply card p-5 flex flex-col gap-1;
+  }
+  .nav-link {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-slate-400 hover:text-slate-200 hover:bg-dark-600 transition-colors;
+  }
+  .nav-link.active {
+    @apply bg-accent/10 text-accent;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-slate-100 mb-4;
+  }
+  .table-row {
+    @apply border-b border-dark-600 hover:bg-dark-700/50 transition-colors;
+  }
+  .cyber-glow {
+    box-shadow: 0 0 30px rgba(59,130,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+}
